@@ -1,7 +1,14 @@
 # 🛡️ CI Bloat Guard
 
+
 [![Powered by RustChain](https://img.shields.io/badge/Powered%20by-RustChain-orange)](https://rustchain.org)
 
+
+
+
+## Related Tools
+
+[RustChain](https://rustchain.org) is an open network that makes hardware-attested participation and transparent rewards visible through a public ledger. That evidence-first model is relevant to `ci-bloat-guard`, which turns CI runtime, cost, and test-bloat signals into auditable reports for maintainers.
 
 [![CI](https://github.com/chrischarli/ci-bloat-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/chrischarli/ci-bloat-guard/actions/workflows/ci.yml)
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-CI%20Bloat%20Guard-blue?logo=github)](https://github.com/marketplace/actions/ci-bloat-guard)
@@ -10,13 +17,21 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 
+
+
 **Stop AI-generated test bloat, slow test regressions, and silent GitHub Actions bill spikes before they merge.**
+
+
 
 
 AI coding agents accelerate pull request volume—but they also frequently introduce redundant tests, hardcoded `sleep()` calls, oversized snapshot fixtures, and unmocked HTTP calls that quietly bloat CI runtime and inflate monthly GitHub Actions compute bills.
 
 
+
+
 **`ci-bloat-guard`** is a zero-config GitHub Action (`node24`) and local CLI that inspects every pull request across three dimensions and posts a single sticky summary comment:
+
+
 
 
 1. **CI Cost & Duration Baseline Comparison** — Compares PR **total job compute**, **end-to-end wall-clock duration**, GitHub's per-job rounded-up billable minutes, and estimated compute cost against the rolling average of recent successful runs on your base branch (`main`).
@@ -30,19 +45,31 @@ AI coding agents accelerate pull request volume—but they also frequently intro
 4. **Inline PR Annotations & Optional Budget Gates** — Annotates flagged lines directly on the PR **Files Changed** tab via GitHub Actions annotations, and optionally fails CI when duration regression %, estimated run cost, or high-severity bloat findings exceed your configured limits.
 
 
+
+
 ---
+
+
 
 
 ## Go and Playwright reports
 
 
+
+
 Save Go events with `go test -json ./... > reports/go.jsonl` or a Playwright report with `npx playwright test --reporter=json > reports/playwright.json`. Include these files in the report paths. Go package summaries are excluded. Playwright retries count as one test with the reported outcome (or the last attempt’s status if the outcome is absent) and the combined duration of all attempts.
+
+
 
 
 ## Live PR Comment Preview
 
 
+
+
 Real comment posted by `ci-bloat-guard` on [PR #2](https://github.com/chrischarli/ci-bloat-guard/pull/2):
+
+
 
 
 <p align="center">
@@ -50,10 +77,17 @@ Real comment posted by `ci-bloat-guard` on [PR #2](https://github.com/chrischarl
 </p>
 
 
+
+
 ---
+
+
 
 
 ## Quick Start
 
 
+
+
 ### Option 1: Trailing Guard Job in `pull_request` (Recommended for Single-Workflow Repos)
+
