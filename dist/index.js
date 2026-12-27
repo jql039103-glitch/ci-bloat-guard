@@ -31739,6 +31739,11 @@ function maskStringsAndComments(addedLines, filename) {
         i += 1;
         continue;
       }
+      if (ch === "'" && usesJsxText && /[\p{L}\p{N}]/u.test(line[i - 1] ?? "") && /[\p{L}\p{N}]/u.test(next)) {
+        out[i] = ch;
+        i += 1;
+        continue;
+      }
       if (ch === "'") {
         inSingleQuote = true;
         i += 1;
