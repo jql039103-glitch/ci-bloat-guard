@@ -293,4 +293,10 @@ describe('JavaScript regex literals', () => {
     expect(masked).not.toContain('waitForTimeout');
     expect(masked).toHaveLength(code.length);
   });
+
+  it('does not let apostrophes in JSX text hide trailing code', () => {
+    const code = `const view = <p>Don't wait</p>; await page.waitForTimeout(1000);`;
+    const [masked] = maskStringsAndComments([{ lineNumber: 1, content: code }], 'test.tsx');
+    expect(masked).toContain('page.waitForTimeout(1000)');
+  });
 });
