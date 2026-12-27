@@ -183,6 +183,7 @@ export function maskStringsAndComments(
 ): string[] {
   const ext = extname(filename).toLowerCase();
   const usesRegexLiterals = /^\.[cm]?[jt]sx?$/.test(ext);
+  const usesJsxText = /^\.[jt]sx$/.test(ext);
   const usesHashComment = HASH_COMMENT_EXTENSIONS.has(ext);
 
   let inBlockComment = false;
@@ -319,6 +320,19 @@ export function maskStringsAndComments(
       }
       if (!usesHashComment && ch === '`') {
         inBacktick = true;
+        i += 1;
+        continue;
+      }
+      // Apostrophes inside JSX/TSX text (for example, `Don't`) are not
+      // JavaScript string delimiters. Treat a quote surrounded by word
+      // characters as text so code after the closing element is still scanned.
+      if (
+        ch === "'" &&
+        usesJsxText &&
+        /[\p{L}\p{N}]/u.test(line[i - 1] ?? '') &&
+        /[\p{L}\p{N}]/u.test(next)
+      ) {
+        out[i] = ch;
         i += 1;
         continue;
       }
