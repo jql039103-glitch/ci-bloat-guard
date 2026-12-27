@@ -31612,6 +31612,7 @@ function regexEnd(line, start, prev) {
 function maskStringsAndComments(addedLines, filename) {
   const ext = (0, import_node_path2.extname)(filename).toLowerCase();
   const usesRegexLiterals = /^\.[cm]?[jt]sx?$/.test(ext);
+  const usesJsxText = /^\.[jt]sx$/.test(ext);
   const usesHashComment = HASH_COMMENT_EXTENSIONS.has(ext);
   let inBlockComment = false;
   let inBacktick = false;
